@@ -68,3 +68,13 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# Account backend setup
+
+The React signup, email verification, login-code, and password-reset screens use the Node API in `server/`. The API creates tables from `server/schema.sql` at startup and stores unverified signups in `users` until their email code is verified.
+
+1. From this `tesla` directory, run `npm install`.
+2. Copy `.env.example` to `.env` and fill in the Aiven MySQL URL, Resend API key, and a verified sender address. Download the CA certificate from your Aiven MySQL service and set `MYSQL_SSL_CA_FILE` to its path. Use a long random `AUTH_SECRET`.
+3. Start the API with `npm run server`.
+4. In a second terminal, start the site with `npm start`.
+
+The API defaults to `http://localhost:4000` and only accepts browser requests from `APP_ORIGIN` (default `http://localhost:3000`). Set `REACT_APP_API_URL` when the API runs at another address. Never put the Resend key, MySQL credentials, or `AUTH_SECRET` in a `REACT_APP_*` variable.

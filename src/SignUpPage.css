@@ -1,0 +1,24 @@
+.signup-main { overflow: visible; }
+.signup-content { position: relative; z-index: 1; width: 100%; max-width: 512px; }
+.signup-card { padding: 40px; }
+.signup-form { gap: 20px; }
+.signup-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.signup-grid .login-field { min-width: 0; }
+.signup-grid input, .signup-grid select { width: 100%; height: 50px; padding: 0 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; outline: none; color: #fff; background: rgba(255,255,255,.04); font-size: 14px; font-weight: 300; transition: border-color .25s ease; }
+.signup-grid select { color-scheme: dark; appearance: none; cursor: pointer; }
+.signup-grid input:focus, .signup-grid select:focus { border-color: rgba(255,255,255,.3); }
+.signup-grid input::placeholder { color: rgba(255,255,255,.2); }
+.signup-grid input[type="date"] { color-scheme: dark; }
+.signup-site .login-card-heading { margin-bottom: 30px; }
+.signup-site .login-submit { margin-top: 8px; }
+@media (max-width: 700px) {
+  .signup-content { max-width: 448px; }
+  .signup-card { padding: 28px 24px; }
+  .signup-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+.signup-submit { display: flex; align-items: center; justify-content: center; gap: 11px; }
+.signup-submit:disabled { cursor: wait; opacity: .85; }
+.signup-submit:disabled:hover { transform: none; }
+.signup-spinner { width: 17px; height: 17px; flex: 0 0 17px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: signup-spin .7s linear infinite; }
+@keyframes signup-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .signup-spinner { animation-duration: 1.5s; } }
