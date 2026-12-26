@@ -11,8 +11,17 @@ import { codeEmailTemplate, welcomeEmailTemplate } from './emailTemplates.mjs';
 
 const app = express();
 const port = Number(process.env.API_PORT || 4001);
-const appOrigins = (process.env.APP_ORIGIN || 'http://localhost:3000,http://127.0.0.1:3000')
-  .split(',').map((origin) => origin.trim()).filter(Boolean);
+const defaultAppOrigins = [
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'https://tesla-eq8o.onrender.com',
+];
+const appOrigins = [...new Set([
+  ...defaultAppOrigins,
+  ...(process.env.APP_ORIGIN || '').split(',')
+    .map((origin) => origin.trim().replace(/\/$/, ''))
+    .filter(Boolean),
+])];
 const appOrigin = appOrigins[0];
 const authSecret = process.env.AUTH_SECRET;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
